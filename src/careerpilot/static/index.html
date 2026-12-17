@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareerPilot · 简历差距分析</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css?v=6" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth-workspace.js?v=2" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="页面信息">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>CareerPilot <small>能力导航台</small></span>
+        </div>
+        <div class="workspace-nav" aria-label="工作台导航">
+          <a href="/workspace">工作台</a>
+          <a class="is-current" href="/analyze">开始分析</a>
+          <a href="/documents-view">文档中心</a>
+          <a href="/reports-view">报告中心</a>
+        </div>
+        <div class="workspace-actions">
+          <span class="workspace-pill"><span class="workspace-dot" aria-hidden="true"></span> 本地工作台</span>
+          <span class="workspace-user" id="workspace-user">正在读取账号…</span>
+          <button id="logout-button" class="logout-button" type="button">退出登录</button>
+        </div>
+      </nav>
+
+      <header class="hero reveal">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker"><span class="kicker-line"></span> YOUR NEXT MOVE STARTS HERE</p>
+          <h1>看清差距，<br /><span>让每一步都有方向。</span></h1>
+          <p class="subtitle">把一份岗位描述和你的简历放在一起。找到真实证据、值得补强的能力，以及接下来四周可以完成的行动。</p>
+          <div class="hero-tags" aria-label="分析流程">
+            <span><i aria-hidden="true"></i> 提取岗位要求</span>
+            <span><i aria-hidden="true"></i> 匹配简历证据</span>
+            <span><i aria-hidden="true"></i> 生成行动计划</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-grid"></div>
+          <div class="orbit orbit-outer"></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="orbit-dot orbit-dot-one"></div>
+          <div class="orbit-dot orbit-dot-two"></div>
+          <div class="visual-core"><span class="core-spark">✦</span><strong>下一步</strong><small>更清晰</small></div>
+          <span class="visual-chip chip-a"><b>01</b> 发现证据</span>
+          <span class="visual-chip chip-b"><b>02</b> 定位缺口</span>
+          <span class="visual-chip chip-c"><b>03</b> 开始行动</span>
+        </div>
+      </header>
+
+      <section class="panel input-panel reveal" aria-labelledby="start-heading">
+        <div class="input-heading">
+          <div>
+            <p class="eyebrow">START A NEW ANALYSIS</p>
+            <h2 id="start-heading">开始一次能力扫描<span class="heading-spark" aria-hidden="true">✳</span></h2>
+            <p class="section-intro">只需两份材料，先看清楚，再做决定。</p>
+          </div>
+          <div class="steps" aria-label="三个步骤">
+            <span class="step is-current"><b>01</b> 上传</span><span class="step-line"></span>
+            <span class="step"><b>02</b> 核对</span><span class="step-line"></span>
+            <span class="step"><b>03</b> 行动</span>
+          </div>
+        </div>
+        <div class="analysis-mode-toggle" role="group" aria-label="选择分析方式">
+          <button id="choose-jd-mode" class="mode-choice is-active" type="button" aria-pressed="true">上传岗位描述</button>
+          <button id="choose-role-mode" class="mode-choice" type="button" aria-pressed="false">按岗位名称分析</button>
+        </div>
+        <div id="preset-role-panel" class="preset-role-panel" hidden>
+          <div>
+            <p class="role-scope-label">预设岗位 · 默认面向实习生</p>
+            <p class="role-scope-note">基于近 60 天招聘样本的岗位参考，不代表某家公司的面试要求。</p>
+          </div>
+          <label class="role-search-field">搜索预设岗位
+            <input id="role-search" type="search" placeholder="搜索 Java、前端或 Agent" autocomplete="off" />
+          </label>
+          <label class="role-select-field">选择岗位
+            <select id="role-select" aria-describedby="role-availability"></select>
+          </label>
+          <p id="role-availability" class="role-availability" role="status">正在读取预设岗位和招聘样本状态……</p>
+        </div>
+        <div class="field-grid">
+          <label id="job-upload-field" class="file-field">
+            <span class="file-icon file-icon-job" aria-hidden="true">⌘</span>
+            <span class="file-title">岗位描述 <em>01 / TARGET</em></span>
+            <span class="file-help">点击选择目标岗位的 JD</span>
+            <input id="job-file" type="file" accept=".txt,.md,.markdown,.pdf" />
+            <small id="job-file-name">TXT、Markdown 或文字型 PDF</small>
+          </label>
+          <label id="resume-upload-field" class="file-field">
+            <span class="file-icon file-icon-resume" aria-hidden="true">↗</span>
+            <span class="file-title">你的简历 <em>02 / YOU</em></span>
+            <span class="file-help">点击选择当前版本的简历</span>
+            <input id="resume-file" type="file" accept=".txt,.md,.markdown,.pdf" />
+            <small id="resume-file-name">建议先使用 Markdown 简历</small>
+          </label>
+        </div>
+        <div class="action-row">
+          <label class="mode-field">分析模式
+            <select id="mode">
+              <option value="mock">Mock（不消耗 API）</option>
+              <option value="live">Live（调用 DeepSeek）</option>
+            </select>
+          </label>
+          <button id="analyze" class="primary-action" type="button"><span id="analyze-label">提取岗位要求</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="status-bar"><span class="status-indicator" aria-hidden="true"></span><p id="status" class="status" role="status">准备就绪。第一次使用建议先选 Mock。</p></div>
+        <div id="task-controls" class="task-controls" hidden>
+          <button id="cancel-task" class="secondary" type="button">取消当前任务</button>
+          <button id="retry-task" class="secondary" type="button" hidden>重试失败任务</button>
+          <ul id="event-log" class="event-log"></ul>
+        </div>
+      </section>
+
+      <section id="review" class="panel review-panel reveal" hidden>
+        <div id="role-review-banner" class="role-review-banner" hidden></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REVIEW BEFORE MATCHING</p>
+            <h2>先确认岗位要求</h2>
+            <p id="review-intro" class="summary">模型提取的内容只是草稿。你可以修改名称、描述和重要程度，确认后再和简历进行匹配。</p>
+          </div>
+          <div class="review-actions">
+            <button id="add-requirement" class="secondary" type="button">新增要求</button>
+            <button id="confirm-requirements" type="button">确认并开始匹配</button>
+          </div>
+        </div>
+        <div id="review-requirements" class="review-requirements"></div>
+      </section>
+
+      <section class="panel history-panel reveal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAVED ANALYSES</p>
+            <h2>历史分析</h2>
+            <p class="section-intro">每次探索都值得留下痕迹。</p>
+          </div>
+          <button id="refresh-history" class="secondary" type="button">刷新</button>
+        </div>
+        <div id="history-list" class="history-list"><p class="empty-state">正在读取历史记录……</p></div>
+      </section>
+
+      <section id="result" class="result" hidden>
+        <div class="result-heading reveal">
+          <div>
+            <p class="eyebrow">ANALYSIS RESULT</p>
+            <h2 id="role-title"></h2>
+            <p id="summary" class="summary"></p>
+            <p id="legacy-warning" class="legacy-warning" hidden>这份报告使用旧规则生成，证据状态可能与当前规则不一致，建议重新分析。</p>
+          </div>
+          <div class="result-actions">
+            <div id="score" class="score"></div>
+            <a id="export-report" class="export-button" href="#" download>导出 Markdown</a>
+            <button id="delete-report" class="danger-button" type="button">删除这份报告</button>
+            <button id="delete-report-data" class="danger-button" type="button">删除报告和源数据</button>
+          </div>
+        </div>
+        <section id="role-profile-info" class="panel role-profile-info" hidden>
+          <p><strong>岗位范围：</strong>实习生。基于招聘样本的岗位参考，不代表某家公司的面试要求。</p>
+          <p id="role-profile-meta"></p>
+          <p id="role-profile-edited" hidden>岗位要求已在本报告中由你修改；这些修改不会改变共享岗位画像或来源数据。</p>
+        </section>
+        <div class="result-grid">
+          <section class="panel">
+            <div class="panel-title"><span class="panel-title-icon" aria-hidden="true">◈</span><div><p class="eyebrow">EVIDENCE MAP</p><h3>逐项判断</h3></div></div>
+            <div id="items" class="items"></div>
+          </section>
+          <section class="panel plan-panel">
+            <div class="panel-title"><span class="panel-title-icon plan-icon" aria-hidden="true">✳</span><div><p class="eyebrow">YOUR ROADMAP</p><h3>行动计划</h3></div></div>
+            <ol id="action-plan" class="action-plan"></ol>
+          </section>
+        </div>
+        <section id="role-suggestions-panel" class="panel role-suggestions-panel" hidden>
+          <div class="panel-title"><span class="panel-title-icon plan-icon" aria-hidden="true">✳</span><div><p class="eyebrow">RESUME IMPROVEMENT</p><h3>优先简历优化建议</h3></div></div>
+          <p class="role-result-disclaimer">基于招聘样本的岗位参考，不代表某家公司的面试要求。简历未提及不等于本人不会。</p>
+          <div id="role-suggestion-list" class="role-suggestion-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js?v=7" defer></script>
+  </body>
+</html>

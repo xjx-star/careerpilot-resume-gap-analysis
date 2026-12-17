@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>分析报告 · CareerPilot</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/workspace.css?v=2" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth-workspace.js?v=2" defer></script>
+    <script src="/static/reports.js?v=3" defer></script>
+  </head>
+  <body class="workspace-page">
+    <div class="workspace-layout">
+      <aside class="workspace-sidebar">
+        <a class="sidebar-brand" href="/workspace" aria-label="CareerPilot 工作台"><span class="sidebar-mark" aria-hidden="true"><i></i></span><span><strong>CareerPilot</strong><small>能力成长工作台</small></span></a>
+        <p class="sidebar-caption">MY WORKSPACE</p>
+        <nav aria-label="主导航"><ul class="workspace-menu">
+          <li><a href="/workspace"><span class="menu-icon">⌂</span>工作台首页</a></li>
+          <li><a href="/analyze"><span class="menu-icon">↗</span>开始能力分析</a></li>
+          <li><a href="/documents-view"><span class="menu-icon">▤</span>文档中心</a></li>
+          <li><a class="is-current" href="/reports-view" aria-current="page"><span class="menu-icon">◈</span>分析报告</a></li>
+        </ul></nav>
+        <div class="sidebar-bottom"><div class="sidebar-local"><i aria-hidden="true"></i><span>数据保存在当前本地项目中</span></div></div>
+      </aside>
+      <main class="workspace-main">
+        <header class="workspace-topbar"><div class="workspace-breadcrumb">CareerPilot <span aria-hidden="true">/</span> <strong>分析报告</strong></div><div class="workspace-account"><span class="workspace-avatar" aria-hidden="true">C</span><span class="workspace-user-meta"><span id="workspace-user">正在读取账号…</span><small>本地个人账号</small></span><button id="logout-button" class="logout-button" type="button">退出登录</button></div></header>
+        <div class="workspace-content">
+          <section class="ws-page-heading"><div><p class="ws-eyebrow">SAVED CAREER ANALYSES</p><h1 class="ws-heading">分析报告</h1><p class="ws-subtitle">查找、查看和导出已保存的能力差距报告。每份结论都应回到岗位要求和简历证据核对。</p></div><a class="ws-primary" href="/analyze">新建分析 <span aria-hidden="true">↗</span></a></section>
+          <section class="ws-card">
+            <div class="ws-toolbar"><input id="report-search" class="ws-search" type="search" placeholder="按目标岗位名称搜索…" aria-label="按目标岗位名称搜索" /><span id="report-count" class="ws-count-label">正在读取报告…</span></div>
+            <div id="report-list" aria-live="polite"><div class="ws-empty">正在读取本地报告…</div></div>
+          </section>
+          <aside class="ws-privacy-note"><span aria-hidden="true">⌑</span><div><strong>报告保留分析模式和证据来源。</strong><p>Mock 报告只验证数据结构与流程，不代表真实模型质量；导出前请再次核对引用和隐私内容。</p></div></aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

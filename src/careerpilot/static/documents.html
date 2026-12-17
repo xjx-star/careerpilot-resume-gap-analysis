@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>文档中心 · CareerPilot</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/workspace.css?v=2" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth-workspace.js?v=2" defer></script>
+    <script src="/static/documents.js?v=2" defer></script>
+  </head>
+  <body class="workspace-page">
+    <div class="workspace-layout">
+      <aside class="workspace-sidebar">
+        <a class="sidebar-brand" href="/workspace" aria-label="CareerPilot 工作台"><span class="sidebar-mark" aria-hidden="true"><i></i></span><span><strong>CareerPilot</strong><small>能力成长工作台</small></span></a>
+        <p class="sidebar-caption">MY WORKSPACE</p>
+        <nav aria-label="主导航"><ul class="workspace-menu">
+          <li><a href="/workspace"><span class="menu-icon">⌂</span>工作台首页</a></li>
+          <li><a href="/analyze"><span class="menu-icon">↗</span>开始能力分析</a></li>
+          <li><a class="is-current" href="/documents-view" aria-current="page"><span class="menu-icon">▤</span>文档中心</a></li>
+          <li><a href="/reports-view"><span class="menu-icon">◈</span>分析报告</a></li>
+        </ul></nav>
+        <div class="sidebar-bottom"><div class="sidebar-local"><i aria-hidden="true"></i><span>数据保存在当前本地项目中</span></div></div>
+      </aside>
+      <main class="workspace-main">
+        <header class="workspace-topbar"><div class="workspace-breadcrumb">CareerPilot <span aria-hidden="true">/</span> <strong>文档中心</strong></div><div class="workspace-account"><span class="workspace-avatar" aria-hidden="true">C</span><span class="workspace-user-meta"><span id="workspace-user">正在读取账号…</span><small>本地个人账号</small></span><button id="logout-button" class="logout-button" type="button">退出登录</button></div></header>
+        <div class="workspace-content">
+          <section class="ws-page-heading"><div><p class="ws-eyebrow">YOUR DOCUMENT LIBRARY</p><h1 class="ws-heading">文档中心</h1><p class="ws-subtitle">集中查看上传过的岗位描述、简历和学习资料，并管理未被报告引用的文件。</p></div><a class="ws-primary" href="/analyze">上传并开始分析 <span aria-hidden="true">↗</span></a></section>
+          <section class="ws-card">
+            <div class="ws-toolbar"><div class="ws-filter-row" aria-label="按文档类型筛选">
+              <button class="ws-filter is-current" type="button" data-filter="all">全部</button>
+              <button class="ws-filter" type="button" data-filter="job_description">岗位描述</button>
+              <button class="ws-filter" type="button" data-filter="resume">简历</button>
+              <button class="ws-filter" type="button" data-filter="learning_note">学习资料</button>
+              <button class="ws-filter" type="button" data-filter="project_note">项目材料</button>
+            </div><span id="document-count" class="ws-count-label">正在读取…</span></div>
+            <div class="ws-toolbar"><input id="document-search" class="ws-search" type="search" placeholder="搜索文件名…" aria-label="搜索文件名" /><span class="ws-count-label">文件内容和引用会依赖相应分析记录</span></div>
+            <div id="document-list" class="ws-doc-list" aria-live="polite"><div class="ws-empty">正在读取本地文档…</div></div>
+          </section>
+          <aside class="ws-privacy-note"><span aria-hidden="true">⌑</span><div><strong>资料只属于当前本地工作台。</strong><p>未被报告或任务引用的文件可以删除；已被引用的文件会受到保护，避免破坏分析依据。删除后无法恢复，请先确认资料内容。</p></div></aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>创建本地账号 · CareerPilot</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/auth.css?v=1" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth.js?v=3" defer></script>
+  </head>
+  <body class="auth-page" data-auth-page="register">
+    <div class="auth-shell">
+      <header class="auth-topbar">
+        <a class="auth-brand" href="/" aria-label="CareerPilot 首页">
+          <span class="auth-mark" aria-hidden="true"><i></i></span>
+          <span><strong>CareerPilot</strong><small>简历 · 岗位 · 能力成长</small></span>
+        </a>
+        <div class="auth-top-actions"><span>已有本地账号？</span><a href="/login">去登录</a></div>
+      </header>
+
+      <main class="auth-form-layout">
+        <section class="auth-form-card" aria-labelledby="register-heading">
+          <aside class="auth-form-side">
+            <a class="auth-brand" href="/" aria-label="返回首页">
+              <span class="auth-mark" aria-hidden="true"><i></i></span>
+              <span><strong>CareerPilot</strong><small>LOCAL CAREER WORKSPACE</small></span>
+            </a>
+            <div class="auth-side-copy">
+              <p>YOUR OWN WORKSPACE</p>
+              <h1>先建立自己的<br />能力成长档案。</h1>
+              <span>创建账号后，你上传的岗位与简历材料会保存在本机项目数据库中。</span>
+            </div>
+            <div class="auth-side-note">开放注册 · 所有账号共用当前本地数据空间</div>
+          </aside>
+          <div class="auth-form-content">
+            <p class="eyebrow">CREATE A LOCAL ACCOUNT</p>
+            <h2 id="register-heading">创建你的工作台</h2>
+            <p class="auth-form-intro">创建本地账号并进入工作台。所有账号共用当前本地数据空间。</p>
+            <form id="register-form" class="auth-form" novalidate>
+              <div class="auth-field">
+                <label for="register-username">用户名</label>
+                <input id="register-username" name="username" type="text" autocomplete="username" minlength="2" maxlength="24" placeholder="2 至 24 位中文、字母、数字或下划线" required />
+              </div>
+              <div class="auth-field">
+                <label for="register-email">邮箱</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="用于本地账号识别，不会发送验证邮件" required />
+              </div>
+              <div class="auth-field">
+                <label for="register-password">设置密码</label>
+                <div class="auth-input-wrap">
+                  <input id="register-password" class="password-input" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="至少 8 位" required />
+                  <button class="auth-show-password" type="button" data-password-toggle="register-password" aria-label="显示密码">显示</button>
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="register-password-confirm">确认密码</label>
+                <div class="auth-input-wrap">
+                  <input id="register-password-confirm" class="password-input" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="再输入一次密码" required />
+                  <button class="auth-show-password" type="button" data-password-toggle="register-password-confirm" aria-label="显示密码">显示</button>
+                </div>
+              </div>
+              <label class="auth-check">
+                <input id="privacy-confirm" type="checkbox" />
+                <span>我了解这是本地课程原型；请勿上传真实身份证号、手机号等不必要的敏感信息。忘记密码时，本版本暂不提供邮件找回。</span>
+              </label>
+              <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+              <button id="register-submit" class="auth-button auth-form-submit" type="submit">创建账号并进入</button>
+            </form>
+            <p class="auth-switch">已有账号？<a href="/login">登录工作台</a></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="auth-footer"><a href="/" style="text-decoration:none">← 返回产品首页</a></footer>
+    </div>
+  </body>
+</html>

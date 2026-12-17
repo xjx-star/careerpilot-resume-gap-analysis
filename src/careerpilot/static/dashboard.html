@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>个人工作台 · CareerPilot</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/workspace.css?v=2" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth-workspace.js?v=2" defer></script>
+    <script src="/static/dashboard.js?v=2" defer></script>
+  </head>
+  <body class="workspace-page">
+    <div class="workspace-layout">
+      <aside class="workspace-sidebar">
+        <a class="sidebar-brand" href="/workspace" aria-label="CareerPilot 工作台">
+          <span class="sidebar-mark" aria-hidden="true"><i></i></span>
+          <span><strong>CareerPilot</strong><small>能力成长工作台</small></span>
+        </a>
+        <p class="sidebar-caption">MY WORKSPACE</p>
+        <nav aria-label="主导航">
+          <ul class="workspace-menu">
+            <li><a class="is-current" href="/workspace" aria-current="page"><span class="menu-icon">⌂</span>工作台首页</a></li>
+            <li><a href="/analyze"><span class="menu-icon">↗</span>开始能力分析</a></li>
+            <li><a href="/documents-view"><span class="menu-icon">▤</span>文档中心</a></li>
+            <li><a href="/reports-view"><span class="menu-icon">◈</span>分析报告</a></li>
+          </ul>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-local"><i aria-hidden="true"></i><span>数据保存在当前本地项目中</span></div></div>
+      </aside>
+
+      <main class="workspace-main">
+        <header class="workspace-topbar">
+          <div class="workspace-breadcrumb">CareerPilot <span aria-hidden="true">/</span> <strong>个人工作台</strong></div>
+          <div class="workspace-account">
+            <span id="workspace-avatar" class="workspace-avatar" aria-hidden="true">C</span>
+            <span class="workspace-user-meta"><span id="workspace-user">正在读取账号…</span><small>本地个人账号</small></span>
+            <button id="logout-button" class="logout-button" type="button">退出登录</button>
+          </div>
+        </header>
+
+        <div class="workspace-content">
+          <section class="ws-hero" aria-labelledby="dashboard-title">
+            <div class="ws-hero-copy">
+              <p class="ws-eyebrow">YOUR CAREER WORKSPACE</p>
+              <h1 id="dashboard-title">欢迎回来，<span id="dashboard-name">同学</span></h1>
+              <p>从目标岗位出发，把岗位要求、简历证据和能力提升任务放到一处管理。先核对材料，再决定下一步怎么做。</p>
+              <div class="ws-hero-actions">
+                <a class="ws-primary" href="/analyze">开始一次能力分析 <span aria-hidden="true">↗</span></a>
+                <a class="ws-secondary" href="/reports-view">查看历史报告</a>
+              </div>
+            </div>
+            <div class="ws-hero-mark" aria-hidden="true"><span>✦</span></div>
+          </section>
+
+          <section class="ws-stats" aria-label="工作台数据概览">
+            <article class="ws-stat-card">
+              <span class="ws-stat-icon" aria-hidden="true">▤</span>
+              <span class="ws-stat-copy"><small>已保存资料</small><strong id="stat-documents">—</strong><span>岗位、简历与学习材料</span></span>
+            </article>
+            <article class="ws-stat-card">
+              <span class="ws-stat-icon" aria-hidden="true">◈</span>
+              <span class="ws-stat-copy"><small>能力分析报告</small><strong id="stat-reports">—</strong><span>按目标岗位留存</span></span>
+            </article>
+            <article class="ws-stat-card">
+              <span class="ws-stat-icon" aria-hidden="true">↗</span>
+              <span class="ws-stat-copy"><small>进行中的任务</small><strong id="stat-tasks">—</strong><span>可继续查看任务状态</span></span>
+            </article>
+          </section>
+
+          <div class="ws-dashboard-grid">
+            <section class="ws-card" aria-labelledby="recent-heading">
+              <div class="ws-card-heading">
+                <div><h2 id="recent-heading">最近的能力分析</h2><p>查看上次生成的岗位能力差距报告</p></div>
+                <a class="ws-text-link" href="/reports-view">全部报告 <span aria-hidden="true">→</span></a>
+              </div>
+              <div id="recent-reports" class="ws-report-list" aria-live="polite"><div class="ws-empty">正在读取报告记录…</div></div>
+            </section>
+
+            <section class="ws-card" aria-labelledby="tasks-heading">
+              <div class="ws-card-heading">
+                <div><h2 id="tasks-heading">分析任务</h2><p>后台分析状态与最近活动</p></div>
+                <a class="ws-text-link" href="/analyze">新建任务 <span aria-hidden="true">→</span></a>
+              </div>
+              <div id="recent-tasks" class="ws-task-list" aria-live="polite"><div class="ws-empty">正在读取任务状态…</div></div>
+            </section>
+          </div>
+
+          <aside class="ws-privacy-note">
+            <span aria-hidden="true">⌑</span>
+            <div><strong>先核对，再分析；资料留在本地。</strong><p>岗位要求抽取结果可以手动修订。当前原型将上传资料和报告保存在本机数据库，不自动投递，也不会把示例匹配度当成真实分析结论。</p></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>登录 · CareerPilot</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/auth.css?v=1" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth.js?v=3" defer></script>
+  </head>
+  <body class="auth-page" data-auth-page="login">
+    <div class="auth-shell">
+      <header class="auth-topbar">
+        <a class="auth-brand" href="/" aria-label="CareerPilot 首页">
+          <span class="auth-mark" aria-hidden="true"><i></i></span>
+          <span><strong>CareerPilot</strong><small>简历 · 岗位 · 能力成长</small></span>
+        </a>
+        <div class="auth-top-actions"><span>还没有账号？</span><a href="/register">创建账号</a></div>
+      </header>
+
+      <main class="auth-form-layout">
+        <section class="auth-form-card" aria-labelledby="login-heading">
+          <aside class="auth-form-side">
+            <a class="auth-brand" href="/" aria-label="返回首页">
+              <span class="auth-mark" aria-hidden="true"><i></i></span>
+              <span><strong>CareerPilot</strong><small>LOCAL CAREER WORKSPACE</small></span>
+            </a>
+            <div class="auth-side-copy">
+              <p>WELCOME BACK</p>
+              <h1>继续把能力，<br />变成行动。</h1>
+              <span>登录后回到你的本地工作台，接着整理岗位、简历证据和成长计划。</span>
+            </div>
+            <div class="auth-side-note">本地账号登录 · 所有账号共用当前数据空间</div>
+          </aside>
+          <div class="auth-form-content">
+            <p class="eyebrow">SIGN IN TO YOUR WORKSPACE</p>
+            <h2 id="login-heading">欢迎回来</h2>
+            <p class="auth-form-intro">使用你在这台本地环境创建的账号登录。</p>
+            <form id="login-form" class="auth-form" novalidate>
+              <div class="auth-field">
+                <label for="login-identifier">用户名或邮箱</label>
+                <input id="login-identifier" name="identifier" type="text" autocomplete="username" maxlength="254" placeholder="输入用户名或邮箱" required />
+              </div>
+              <div class="auth-field">
+                <label for="login-password">密码</label>
+                <div class="auth-input-wrap">
+                  <input id="login-password" class="password-input" name="password" type="password" autocomplete="current-password" placeholder="输入密码" required />
+                  <button class="auth-show-password" type="button" data-password-toggle="login-password" aria-label="显示密码">显示</button>
+                </div>
+              </div>
+              <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+              <button id="login-submit" class="auth-button auth-form-submit" type="submit">登录并进入工作台</button>
+            </form>
+            <p class="auth-switch"><a href="/forgot-password">忘记密码？查看找回流程原型</a></p>
+            <p class="auth-switch">第一次使用 CareerPilot？<a href="/register">创建本地账号</a></p>
+            <p class="auth-notice">当前版本没有接入邮件验证码服务。忘记密码页面只演示操作流程，不会发送邮件或更改账号。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="auth-footer"><a href="/" style="text-decoration:none">← 返回产品首页</a></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "source_id": "lever-public-board",
+      "type": "lever",
+      "enabled": false,
+      "automatic_collection_allowed": true,
+      "excerpt_display_allowed": false,
+      "import_allowed": false,
+      "permission_reference": "https://github.com/lever/postings-api/blob/master/README.md",
+      "boards": [
+        "shyftlabs",
+        "field-ai",
+        "getwingapp",
+        "ifm-us",
+        "drivetrain",
+        "matchgroup",
+        "geocomply-2",
+        "zoox"
+      ],
+      "timeout_seconds": 8,
+      "max_response_bytes": 2097152,
+      "minimum_interval_seconds": 1.1
+    }
+  ]
+}

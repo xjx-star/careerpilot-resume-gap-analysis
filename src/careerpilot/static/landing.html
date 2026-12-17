@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14243d" />
+    <title>CareerPilot · 简历与岗位能力差距分析</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/auth.css?v=1" />
+    <script src="/static/privacy-redaction.js?v=2"></script>
+    <script src="/static/auth.js?v=3" defer></script>
+  </head>
+  <body class="auth-page" data-auth-page="landing">
+    <div class="auth-shell">
+      <header class="auth-topbar">
+        <a class="auth-brand" href="/" aria-label="CareerPilot 首页">
+          <span class="auth-mark" aria-hidden="true"><i></i></span>
+          <span><strong>CareerPilot</strong><small>简历 · 岗位 · 能力成长</small></span>
+        </a>
+        <div class="auth-top-actions">
+          <span class="auth-local-tag"><i aria-hidden="true"></i>本地个人工作台</span>
+          <a id="secondary-cta" href="/login">已有账号，登录</a>
+        </div>
+      </header>
+
+      <main class="landing-main">
+        <section class="landing-hero" aria-labelledby="landing-title">
+          <div class="landing-copy">
+            <p class="landing-kicker">YOUR NEXT MOVE STARTS HERE</p>
+            <h1 id="landing-title">看清岗位与自己的距离，<br /><span>再迈出下一步。</span></h1>
+            <p class="landing-subtitle">把目标岗位和你的简历放在一起，核对岗位要求、定位能力证据与差距，再得到一份能落地的四周行动计划。</p>
+            <div class="landing-actions">
+              <a id="primary-cta" class="auth-button" href="/register">创建本地账号 <span class="auth-button-arrow" aria-hidden="true">↗</span></a>
+              <a class="auth-button auth-button-light" href="#workflow">了解分析流程</a>
+            </div>
+            <div class="landing-trust" aria-label="隐私与数据说明">
+              <span><i aria-hidden="true">✓</i>本地保存</span>
+              <span><i aria-hidden="true">✓</i>分析前可核对岗位要求</span>
+              <span><i aria-hidden="true">✓</i>不自动投递</span>
+            </div>
+            <p id="landing-status" class="landing-status" role="status">正在连接本地工作台…</p>
+          </div>
+          <div class="preview-wrap" aria-label="能力差距分析结果示意图">
+            <div class="preview-orbit" aria-hidden="true"></div>
+            <span class="preview-chip preview-chip-one"><b>01</b>找到简历证据</span>
+            <span class="preview-chip preview-chip-two"><b>02</b>制定下一步计划</span>
+            <div class="preview-card">
+              <div class="preview-card-head">
+                <div><strong>后端开发工程师</strong><small>能力差距摘要 · 示例</small></div>
+                <span class="preview-badge">已完成分析</span>
+              </div>
+              <div class="preview-score">
+                <div class="preview-ring" aria-label="示意匹配度 68%"></div>
+                <p><strong>能力画像</strong>匹配度仅为展示示意。具体结论需根据你上传的材料生成。</p>
+              </div>
+              <div class="preview-rows" aria-label="能力项示意">
+                <div class="preview-row"><b>Python 基础</b><span class="good">有证据</span></div>
+                <div class="preview-row"><b>数据库设计</b><span>可补强</span></div>
+                <div class="preview-row"><b>项目部署</b><span>待确认</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" class="landing-flow" aria-label="产品主要流程">
+          <article class="landing-step">
+            <span class="landing-step-number">01</span>
+            <div><strong>准备两份材料</strong><p>上传目标岗位描述和当前简历，支持 TXT、Markdown 与文字型 PDF。</p></div>
+          </article>
+          <article class="landing-step">
+            <span class="landing-step-number">02</span>
+            <div><strong>逐项核对能力证据</strong><p>先确认岗位要求，再查看简历中的支持证据、部分证据和待补强项。</p></div>
+          </article>
+          <article class="landing-step">
+            <span class="landing-step-number">03</span>
+            <div><strong>安排接下来的四周</strong><p>把分析结果整理成学习与项目行动，保存报告并随时继续查看。</p></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="auth-footer">本地工作台支持注册 · 所有账号共用当前安装的数据空间；本页面不发送邮件或短信验证码。</footer>
+    </div>
+  </body>
+</html>

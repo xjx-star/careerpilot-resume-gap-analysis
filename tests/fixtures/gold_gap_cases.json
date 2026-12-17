@@ -1,0 +1,162 @@
+[
+  {
+    "name": "基础后端项目",
+    "resume": "负责课程项目后端开发，使用 Python 和 FastAPI 构建服务，并通过 Git 管理代码。",
+    "job_requirements": {
+      "role_title": "后端开发实习生",
+      "summary": "需要 Python、FastAPI 和 Git 能力",
+      "requirements": [
+        {
+          "name": "Python",
+          "category": "technical",
+          "description": "使用 Python 开发服务",
+          "importance": "must_have",
+          "source_quote": "熟悉 Python",
+          "confidence": 1.0
+        },
+        {
+          "name": "FastAPI",
+          "category": "technical",
+          "description": "使用 FastAPI 等后端框架",
+          "importance": "preferred",
+          "source_quote": "有 FastAPI 项目经验",
+          "confidence": 1.0
+        },
+        {
+          "name": "Git",
+          "category": "technical",
+          "description": "能够使用 Git 协作",
+          "importance": "must_have",
+          "source_quote": "熟悉 Git",
+          "confidence": 1.0
+        }
+      ],
+      "missing_information": []
+    },
+    "expected_statuses": {
+      "Python": "supported",
+      "FastAPI": "partial",
+      "Git": "supported"
+    }
+  },
+  {
+    "name": "数据库能力缺口",
+    "resume": "完成过一个 Python 数据处理脚本，暂无数据库项目经历。",
+    "job_requirements": {
+      "role_title": "数据服务实习生",
+      "summary": "需要 Python、关系型数据库和 SQLite 能力",
+      "requirements": [
+        {
+          "name": "Python",
+          "category": "technical",
+          "description": "使用 Python 开发脚本",
+          "importance": "must_have",
+          "source_quote": "能够使用 Python",
+          "confidence": 1.0
+        },
+        {
+          "name": "关系型数据库",
+          "category": "technical",
+          "description": "了解关系型数据库",
+          "importance": "must_have",
+          "source_quote": "了解关系型数据库",
+          "confidence": 1.0
+        },
+        {
+          "name": "SQLite",
+          "category": "technical",
+          "description": "使用 SQLite 等数据库",
+          "importance": "preferred",
+          "source_quote": "有 SQLite 使用经验",
+          "confidence": 1.0
+        }
+      ],
+      "missing_information": []
+    },
+    "expected_statuses": {
+      "Python": "supported",
+      "关系型数据库": "missing",
+      "SQLite": "missing"
+    }
+  },
+  {
+    "name": "AI 应用方向",
+    "resume": "使用 RAG 完成知识库问答实验，了解 JSON 数据处理；尚未做过 Agent 项目。",
+    "job_requirements": {
+      "role_title": "大模型应用开发实习生",
+      "summary": "需要 RAG、Agent 和 JSON 应用开发能力",
+      "requirements": [
+        {
+          "name": "RAG",
+          "category": "technical",
+          "description": "了解 RAG 检索增强生成",
+          "importance": "preferred",
+          "source_quote": "有 RAG 应用经验",
+          "confidence": 1.0
+        },
+        {
+          "name": "Agent",
+          "category": "technical",
+          "description": "了解 Agent 应用开发",
+          "importance": "preferred",
+          "source_quote": "了解 Agent 工作流",
+          "confidence": 1.0
+        },
+        {
+          "name": "JSON",
+          "category": "technical",
+          "description": "能够处理 JSON 数据",
+          "importance": "preferred",
+          "source_quote": "能够处理 JSON 数据",
+          "confidence": 1.0
+        }
+      ],
+      "missing_information": []
+    },
+    "expected_statuses": {
+      "RAG": "partial",
+      "Agent": "missing",
+      "JSON": "partial"
+    }
+  },
+  {
+    "name": "协议与测试",
+    "resume": "开发过 REST API，理解 HTTP 协议，并编写过单元测试。",
+    "job_requirements": {
+      "role_title": "服务端工程实习生",
+      "summary": "需要 HTTP、REST API 和单元测试能力",
+      "requirements": [
+        {
+          "name": "HTTP",
+          "category": "technical",
+          "description": "了解 HTTP 协议",
+          "importance": "must_have",
+          "source_quote": "理解 HTTP 协议",
+          "confidence": 1.0
+        },
+        {
+          "name": "REST API",
+          "category": "technical",
+          "description": "了解或开发 REST API",
+          "importance": "must_have",
+          "source_quote": "有 REST API 开发经验",
+          "confidence": 1.0
+        },
+        {
+          "name": "单元测试",
+          "category": "technical",
+          "description": "能够编写单元测试",
+          "importance": "must_have",
+          "source_quote": "能够编写单元测试",
+          "confidence": 1.0
+        }
+      ],
+      "missing_information": []
+    },
+    "expected_statuses": {
+      "HTTP": "supported",
+      "REST API": "supported",
+      "单元测试": "supported"
+    }
+  }
+]
